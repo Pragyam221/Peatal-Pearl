@@ -3,10 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, CreditCard, Truck, CheckCircle2, Fingerprint, Banknote, MapPin, Package, CreditCard as PaymentIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useOrders } from '../context/OrderContext';
 
 const CheckoutPage: React.FC = () => {
     const navigate = useNavigate();
     const { total, clearCart, cart } = useCart();
+    const { addOrder } = useOrders();
     const [step, setStep] = useState(1);
     const [isProcessing, setIsProcessing] = useState(false);
     const [paymentMethod, setPaymentMethod] = useState<'card' | 'cod' | 'upi'>('card');
@@ -28,6 +30,15 @@ const CheckoutPage: React.FC = () => {
         } else {
             setIsProcessing(true);
             setTimeout(() => {
+                const newOrder = {
+                    id: `ORD-${Math.floor(Math.random() * 9000) + 1000}`,
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    status: 'Tracking' as const,
+                    total: total,
+                    paymentMethod: paymentMethod === 'card' ? 'Credit Card' : paymentMethod === 'upi' ? 'UPI' : 'COD',
+                    items: cart.map(item => ({ ...item }))
+                };
+                addOrder(newOrder);
                 setIsProcessing(false);
                 setStep(4);
                 clearCart();

@@ -18,8 +18,7 @@
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  display: block;
   min-height: 100vh;
+  background-color: #FBF7F4;
 }

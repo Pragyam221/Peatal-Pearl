@@ -7,7 +7,7 @@ interface MobileWrapperProps {
 
 const MobileWrapper: React.FC<MobileWrapperProps> = ({ children }) => {
     return (
-        <div className="min-h-screen flex flex-col lg:flex-row justify-center items-center overflow-x-hidden p-0 lg:p-12 relative">
+        <div className="min-h-screen flex flex-col lg:flex-row justify-center lg:items-center overflow-x-hidden p-0 lg:p-12 relative bg-bg-cream lg:bg-transparent">
             {/* Full-Screen Image Background (Desktop Only) */}
             <div className="hidden lg:block fixed inset-0 z-0">
                 <img
@@ -15,6 +15,22 @@ const MobileWrapper: React.FC<MobileWrapperProps> = ({ children }) => {
                     alt="Background"
                     className="w-full h-full object-cover"
                 />
+            </div>
+
+            {/* Mobile Branding - Header (Mobile Only) */}
+            <div className="lg:hidden w-full py-12 px-6 text-center z-10">
+                <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                >
+                    <h1 className="text-5xl font-serif text-luxury-dark font-bold tracking-tighter leading-tight mb-2">
+                        PETAL & PEARL
+                    </h1>
+                    <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-luxury-dark/40">
+                        Curated Beauty Essence
+                    </p>
+                </motion.div>
             </div>
 
             {/* Desktop Side Branding - Anchored to Left Corner */}
@@ -46,7 +62,7 @@ const MobileWrapper: React.FC<MobileWrapperProps> = ({ children }) => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ type: "spring", stiffness: 100, damping: 20 }}
-                className="w-full max-w-[430px] min-h-screen lg:min-h-[850px] lg:h-[850px] bg-white lg:rounded-[50px] lg:shadow-premium relative overflow-hidden flex flex-col lg:border-[12px] lg:border-white shadow-2xl z-20"
+                className="w-full lg:max-w-[430px] min-h-screen lg:min-h-[850px] lg:h-[850px] bg-white lg:rounded-[50px] lg:shadow-premium relative overflow-hidden flex flex-col lg:border-[12px] lg:border-white z-20"
             >
                 {/* iOS Notch/Island Placeholder for Desktop view */}
                 <div className="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-32 h-8 bg-luxury-dark rounded-b-3xl z-50"></div>
@@ -60,6 +76,30 @@ const MobileWrapper: React.FC<MobileWrapperProps> = ({ children }) => {
                 {/* Safe Area Bottom */}
                 <div className="h-20 lg:h-24 pb-safe bg-white/80 backdrop-blur-md"></div>
             </motion.div>
+
+            {/* Mobile Video / Mood Section (Mobile Only) */}
+            <div className="lg:hidden w-full p-6 pb-32 z-10">
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    className="relative w-full aspect-[9/16] rounded-[40px] overflow-hidden shadow-2xl border-[4px] border-white"
+                >
+                    <video
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                    >
+                        <source src="/videos/PixVerse_V5.6_Image_Text_540P_i_want_bottle_se.mp4" type="video/mp4" />
+                    </video>
+                    <div className="absolute inset-0 bg-primary-soft/5 mix-blend-multiply pointer-events-none"></div>
+                </motion.div>
+                <div className="mt-6 text-center">
+                    <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-luxury-dark/30">The Essence of Petal & Pearl</span>
+                </div>
+            </div>
 
             {/* Desktop Right Side - Video Background */}
             <div className="hidden lg:flex fixed right-16 top-1/2 -translate-y-1/2 flex-col justify-center items-end z-10">
